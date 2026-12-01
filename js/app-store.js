@@ -1,13 +1,31 @@
 import { initStore, getProducts, getCart, saveCart } from './data/store.js';
-import { initCatalog } from './components/catalog.js';
+import { initCatalog, refreshCatalog } from './components/catalog.js';
+import { initCart, refreshCartUI } from './components/cart.js';
+import { initCheckout, openCheckoutModal } from './components/checkout.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initStore();
   updateHeroStockPill();
   updateCartBadge();
 
+  const syncAllStoreViews = () => {
+    updateHeroStockPill();
+    updateCartBadge();
+    refreshCartUI(updateCartBadge);
+    refreshCatalog(handleAddToCart);
+  };
+
   initCatalog((productId) => {
     handleAddToCart(productId);
+  });
+
+  initCart(
+    () => openCheckoutModal(),
+    () => updateCartBadge()
+  );
+
+  initCheckout(() => {
+    syncAllStoreViews();
   });
 });
 
@@ -57,4 +75,10 @@ function handleAddToCart(productId) {
 
   saveCart(cart);
   updateCartBadge();
+  refreshCartUI(updateCartBadge);
+
+  const offcanvasEl = document.getElementById('cartOffcanvas');
+  if (offcanvasEl) {
+    bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl).show();
+  }
 }

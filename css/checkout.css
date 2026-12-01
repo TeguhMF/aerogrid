@@ -1,0 +1,83 @@
+/* Offcanvas Keranjang */
+.cart-item-row {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+
+.cart-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #E2E8F0;
+}
+
+.qty-control-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Simulasi Pembayaran QRIS / VA */
+.payment-box {
+  background-color: var(--bg-surface);
+  border: 1.5px dashed var(--court-blue-bright);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.qris-sim-grid {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto;
+  padding: 10px;
+  background: #FFFFFF;
+  border: 2px solid var(--navy-deep);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.qris-cell {
+  background-color: var(--navy-deep);
+  border-radius: 2px;
+}
+
+.qris-cell.light {
+  background-color: transparent;
+}
+
+/* Styling Struk / Invoice Digital */
+.invoice-paper {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #invoice-print-area,
+  #invoice-print-area * {
+    visibility: visible;
+  }
+  #invoice-print-area {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    padding: 0;
+  }
+}

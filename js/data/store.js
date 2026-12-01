@@ -21,7 +21,7 @@ export const DEFAULT_PRODUCTS = [
     price: 18500000,
     stock: 5,
     spec: 'Carbon T800 • 105 R7100',
-    image: 'assets/img/roadbike-1.jpg',
+    image: 'assets/img/katalog 1.png',
     video: 'assets/video/review-demo.mp4',
     description: 'Frameset aero full carbon dengan internal cable routing dan groupset 2x12 speed untuk sprint datar maupun tanjakan.'
   },
@@ -32,7 +32,7 @@ export const DEFAULT_PRODUCTS = [
     price: 6850000,
     stock: 8,
     spec: 'Alloy 6061 • 49T/17T',
-    image: 'assets/img/fixie-1.jpg',
+    image: 'assets/img/katalog 2.png',
     video: 'assets/video/review-demo.mp4',
     description: 'Geometri agresif khas balap criterium dengan fork carbon ringan dan crankset CNC 49T untuk akselerasi instan.'
   },
@@ -43,7 +43,7 @@ export const DEFAULT_PRODUCTS = [
     price: 14200000,
     stock: 4,
     spec: 'Hydro Disc • 700x28c',
-    image: 'assets/img/roadbike-2.jpg',
+    image: 'assets/img/roadbike-3.jpg',
     video: '',
     description: 'Road bike endurance dengan pengereman hydraulic disc brake stabil untuk jarak jauh dan kondisi jalan bervariasi.'
   },
@@ -54,7 +54,7 @@ export const DEFAULT_PRODUCTS = [
     price: 5400000,
     stock: 10,
     spec: 'Chromoly 4130 • Flip-Flop Hub',
-    image: 'assets/img/fixie-2.jpg',
+    image: 'assets/img/katalog 4.png',
     video: 'assets/video/review-demo.mp4',
     description: 'Rangka chromoly klasik ramping dengan hub flip-flop (bisa mode fixed gear maupun single speed freewheel).'
   },
@@ -65,7 +65,7 @@ export const DEFAULT_PRODUCTS = [
     price: 7900000,
     stock: 2,
     spec: 'Clincher/Tubeless • Ratchet Hub',
-    image: 'assets/img/parts-1.jpg',
+    image: 'assets/img/katalog 5.png',
     video: 'assets/video/review-demo.mp4',
     description: 'Profil rim 50mm membelah angin dengan suara ratchet hub nyaring dan bearing keramik minim hambatan.'
   },
@@ -76,7 +76,7 @@ export const DEFAULT_PRODUCTS = [
     price: 2350000,
     stock: 6,
     spec: '400mm x 100mm • Full Carbon',
-    image: 'assets/img/parts-2.jpg',
+    image: 'assets/img/katalog 6.png',
     video: '',
     description: 'Kokpit terintegrasi stem dan dropbar berbahan serat karbon dengan dudukan komputer sepeda bawaan.'
   }
