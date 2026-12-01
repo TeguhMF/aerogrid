@@ -1,0 +1,150 @@
+/* Hero Section Menyatu dengan Navbar */
+.hero-editorial {
+  position: relative;
+  min-height: 92vh;
+  background-color: var(--navy-deep);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Gradasi Biru Gelap dari Kiri ke Foto di Kanan */
+.hero-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(11, 25, 60, 0.97) 0%,
+    rgba(11, 25, 60, 0.88) 42%,
+    rgba(22, 54, 132, 0.35) 75%,
+    rgba(11, 25, 60, 0.25) 100%
+  );
+  z-index: 1;
+}
+
+.hero-navbar,
+.hero-main-area {
+  position: relative;
+  z-index: 2;
+}
+
+/* Link Navigasi Atas */
+.hero-nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hero-nav-link:hover {
+  color: var(--bright-yellow);
+}
+
+/* Tipografi Raksasa 3 Baris (KAYUH / LEBIH / CEPAT.) */
+.hero-stacked-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(3.6rem, 8.2vw, 6.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--bg-white);
+  margin-bottom: 1.5rem;
+}
+
+.hero-stacked-title .accent-line {
+  display: block;
+  color: var(--bright-yellow);
+}
+
+.hero-subcopy {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.98rem;
+  max-width: 430px;
+  margin-bottom: 2rem;
+}
+
+/* Floating Status Pill di Pojok Kanan Bawah */
+.hero-status-pill {
+  background: rgba(11, 25, 60, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--bg-white);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-dot-yellow {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--bright-yellow);
+  box-shadow: 0 0 8px var(--bright-yellow);
+}
+
+/* Kartu Produk Katalog */
+.product-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -10px rgba(11, 25, 60, 0.16);
+}
+
+.product-thumb-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: #E8EEF8;
+  overflow: hidden;
+}
+
+.product-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-thumb-wrap img {
+  transform: scale(1.04);
+}
+
+/* Social Media Footer Links */
+.social-link-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--navy-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-link-btn:hover {
+  background-color: var(--navy-deep);
+  border-color: var(--navy-deep);
+  color: var(--bright-yellow);
+  transform: translateY(-2px);
+}

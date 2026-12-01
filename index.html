@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEROGRID — Road Bike &amp; Fixie Store</title>
+
+  <!-- Bootstrap 5.3.3 Lokal CSS -->
+  <link rel="stylesheet" href="bootstrap-5.3.3-dist/css/bootstrap.min.css">
+
+  <!-- Custom Theme & Landing CSS -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+  <!-- HERO BANNER FULL-BLEED -->
+  <section
+    id="hero-banner"
+    class="hero-editorial"
+    style="background-image: url('assets/img/hero-banner.jpg'), url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80');"
+  >
+    <!-- Navbar Menyatu di Atas Banner -->
+    <header class="hero-navbar py-4">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo-icon">A</span>
+          AEROGRID
+        </a>
+
+        <nav class="d-flex align-items-center gap-3 gap-md-4">
+          <a href="#katalog-section" class="hero-nav-link d-none d-lg-inline" data-quick-cat="Road Bike">Road Bike</a>
+          <a href="#katalog-section" class="hero-nav-link d-none d-lg-inline" data-quick-cat="Fixie">Fixie</a>
+          <a href="#profil-section" class="hero-nav-link d-none d-md-inline">Profil</a>
+          <a href="#ulasan-section" class="hero-nav-link d-none d-md-inline">Ulasan</a>
+          <a href="admin.html" class="hero-nav-link">Panel Admin</a>
+
+          <button
+            type="button"
+            class="btn-pill-yellow btn-pill-yellow-sm"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#cartOffcanvas"
+          >
+            KERANJANG
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Konten Utama Hero -->
+    <div class="hero-main-area container my-auto py-4">
+      <div class="row align-items-end">
+        <div class="col-lg-7">
+          <h1 class="hero-stacked-title">
+            KAYUH<br>
+            LEBIH<br>
+            <span class="accent-line">CEPAT.</span>
+          </h1>
+
+          <p class="hero-subcopy">
+            Kurasi fullbike Road Bike aero &amp; Track Fixie presisi. Siap kirim terakit penuh ke seluruh Indonesia, gratis konsultasi ukuran frame.
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <a href="#katalog-section" class="btn-pill-yellow">
+              JELAJAHI KATALOG <span>&rarr;</span>
+            </a>
+            <a href="#video-showcase" class="link-underline-white">
+              Tonton video review
+            </a>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG PRODUK ROAD BIKE & FIXIE -->
+  <section id="katalog-section" class="py-5 bg-white">
+    <div class="container py-2">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <span class="text-uppercase fw-bold small" style="color: var(--court-blue-bright); letter-spacing: 0.06em;">
+            Etalase Resmi AEROGRID
+          </span>
+          <h2 class="font-display fw-bold display-6 mb-0">PILIH MESIN BALAPMU</h2>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2" id="catalog-controls">
+          <input
+            type="search"
+            id="search-input"
+            class="form-control form-control-sm rounded-pill px-3"
+            style="max-width: 210px;"
+            placeholder="Cari sepeda / part..."
+          >
+          <div id="catalog-filter-bar" class="d-flex flex-wrap gap-1"></div>
+        </div>
+      </div>
+
+      <div id="product-grid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- SECTION VIDEO REVIEW & SOUNDCHECK -->
+  <section id="video-showcase" class="py-5 bg-navy-deep text-white">
+    <div class="container py-2">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <span class="badge rounded-pill px-3 py-2 mb-3 fw-bold" style="background-color: var(--bright-yellow); color: var(--navy-deep);">
+            VIDEO &amp; SOUNDCHECK HUB
+          </span>
+          <h2 class="font-display fw-bold fst-italic display-5 mb-3">
+            DENGAR SUARA RATCHET &amp; DETAIL RANGKA.
+          </h2>
+          <p class="text-white-50 mb-4">
+            Setiap unit melewati uji presisi drivetrain dan dilengkapi cuplikan video detail sebelum kamu melakukan checkout.
+          </p>
+          <a href="#katalog-section" class="btn-pill-yellow">
+            PILIH UNIT SEKARANG <span>&rarr;</span>
+          </a>
+        </div>
+        <div class="col-lg-7">
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden border border-light border-opacity-25 shadow-lg bg-dark">
+            <video controls muted loop playsinline poster="assets/img/fixie-1.jpg">
+              <source src="assets/video/review-demo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL AEROGRID -->
+  <section id="profil-section" class="py-5 bg-white border-bottom">
+    <div class="container py-3">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+          <span class="text-uppercase fw-bold small" style="color: var(--court-blue-bright); letter-spacing: 0.06em;">
+            Tentang Kami
+          </span>
+          <h2 class="font-display fw-bold display-5 mb-3">
+            WORKSHOP SPESIALIS ROAD BIKE &amp; TRACK FIXIE.
+          </h2>
+          <p class="text-muted mb-4">
+            Berdiri sejak 2022, <strong>AEROGRID</strong> hadir sebagai kurator sekaligus bengkel perakitan sepeda balap jalan raya dan fixed-gear. Kami memastikan setiap geometri frame, ketegangan ruji wheelset, hingga setting groupset dikalibrasi oleh mekanik bersertifikat sebelum sampai ke tangan rider.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-4">
+              <div class="profile-stat-card h-100">
+                <div class="font-display fw-bold fs-2" style="color: var(--navy-deep);">450+</div>
+                <div class="small text-muted">Unit Sepeda Terakit</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="profile-stat-card h-100">
+                <div class="font-display fw-bold fs-2" style="color: var(--court-blue-bright);">100%</div>
+                <div class="small text-muted">Torque QC Check</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="profile-stat-card h-100">
+                <div class="font-display fw-bold fs-2" style="color: var(--navy-deep);">4.9/5</div>
+                <div class="small text-muted">Rating Komunitas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="profile-visual-card shadow-sm">
+            <span class="badge rounded-pill px-3 py-2 mb-3 fw-bold" style="background-color: var(--bright-yellow); color: var(--navy-deep);">
+              STANDAR SHOWROOM AEROGRID
+            </span>
+            <h3 class="font-display fw-bold h3 mb-3">Kenapa Rider Memilih AEROGRID?</h3>
+            <ul class="list-unstyled d-grid gap-3 mb-4 small text-white-50">
+              <li class="d-flex gap-2">
+                <span class="text-bright-yellow fw-bold">01.</span>
+                <span><strong class="text-white">Presisi Bike Fitting Dasar:</strong> Rekomendasi ukuran stem, crank arm, dan tinggi saddle sesuai postur tubuhmu.</span>
+              </li>
+              <li class="d-flex gap-2">
+                <span class="text-bright-yellow fw-bold">02.</span>
+                <span><strong class="text-white">Garansi Frame &amp; Trueing Wheelset:</strong> Perlindungan rangka resmi serta gratis setel ulang jari-jari selama 6 bulan.</span>
+              </li>
+              <li class="d-flex gap-2">
+                <span class="text-bright-yellow fw-bold">03.</span>
+                <span><strong class="text-white">Pengiriman Aman Kargo Kayu:</strong> Pilihan dikirim terakit penuh (siap gowes) atau terkemas rapi dalam boks pelindung.</span>
+              </li>
+            </ul>
+            <div class="border-top border-light border-opacity-25 pt-3 d-flex justify-content-between align-items-center small">
+              <span>Showroom: Jl. Boulevard Bintaro Sektor 7, Tangerang Selatan</span>
+              <span class="text-bright-yellow fw-semibold">09.00 – 21.00 WIB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ULASAN RIDER -->
+  <section id="ulasan-section" class="py-5" style="background-color: var(--bg-surface);">
+    <div class="container py-2">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+        <div>
+          <span class="text-uppercase fw-bold small" style="color: var(--court-blue-bright); letter-spacing: 0.06em;">
+            Testimoni Pelanggan
+          </span>
+          <h2 class="font-display fw-bold display-6 mb-0">ULASAN RIDER AEROGRID</h2>
+        </div>
+        <p class="small text-muted mb-0 mt-2 mt-md-0">Pengalaman nyata dari komunitas road bike &amp; fixed gear.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="review-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="badge bg-light text-dark border">Viper R1 Carbon</span>
+              </div>
+              <p class="small text-muted mb-4">
+                "Settingan groupset 105-nya halus banget begitu keluar dari kardus. Beratnya ringan buat nanjak dan stabil pas diajak sprint di peloton pagi."
+              </p>
+            </div>
+            <div class="d-flex align-items-center gap-3 pt-3 border-top">
+              <div class="rider-avatar">DF</div>
+              <div>
+                <div class="fw-bold small" style="color: var(--navy-deep);">Dimas Fadillah</div>
+                <div class="text-muted" style="font-size: 0.75rem;">Road Cyclist • Jakarta Selatan</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4">
+          <article class="review-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="badge bg-light text-dark border">CritPro Track 49T</span>
+              </div>
+              <p class="small text-muted mb-4">
+                "Geometri frame CritPro-nya responsif parah buat selap-selip night ride. Ketegangan rantai presisi dan las-lasan alloy-nya rapi."
+              </p>
+            </div>
+            <div class="d-flex align-items-center gap-3 pt-3 border-top">
+              <div class="rider-avatar">AR</div>
+              <div>
+                <div class="fw-bold small" style="color: var(--navy-deep);">Alvin Ramadhan</div>
+                <div class="text-muted" style="font-size: 0.75rem;">Fixed Gear Rider • Bandung</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4">
+          <article class="review-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="badge bg-light text-dark border">Wheelset Deep 50mm</span>
+              </div>
+              <p class="small text-muted mb-4">
+                "Suara ratchet hub-nya jernih dan loncer banget. Pengiriman pakai kargo sepeda aman tanpa lecet sedikit pun."
+              </p>
+            </div>
+            <div class="d-flex align-items-center gap-3 pt-3 border-top">
+              <div class="rider-avatar">NS</div>
+              <div>
+                <div class="fw-bold small" style="color: var(--navy-deep);">Nadia Salsabila</div>
+                <div class="text-muted" style="font-size: 0.75rem;">Endurance Rider • Tangerang</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+   <!-- FOOTER -->
+  <footer class="bg-white py-5 border-top">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-md-5 text-center text-md-start">
+          <div class="font-display fw-bold fs-4 mb-1" style="color: var(--navy-deep);">
+            AEROGRID
+          </div>
+          <p class="small text-muted mb-0">
+            Kurator &amp; workshop perakitan Road Bike aero, Track Fixie, dan komponen balap presisi.
+          </p>
+        </div>
+
+        <div class="col-md-4 d-flex justify-content-center gap-2">
+          <!-- Instagram -->
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link-btn" aria-label="Instagram AEROGRID" title="Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+
+          <!-- Strava Club -->
+          <a href="https://strava.com" target="_blank" rel="noopener" class="social-link-btn" aria-label="Strava Club AEROGRID" title="Strava Club">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
+            </svg>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link-btn" aria-label="YouTube AEROGRID" title="YouTube">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+
+          <!-- TikTok -->
+          <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-link-btn" aria-label="TikTok AEROGRID" title="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="col-md-3 text-center text-md-end">
+          <div class="small fw-semibold" style="color: var(--navy-deep);">&copy; 2026 AEROGRID Store</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slot Offcanvas Keranjang & Modal Video/Checkout -->
+  <div id="cart-offcanvas-container"></div>
+  <div id="modal-container"></div>
+
+  <!-- Bootstrap 5.3.3 Lokal JS Bundle -->
+  <script src="bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app-store.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+.admin-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 992px) {
+  .admin-wrapper {
+    flex-direction: row;
+  }
+}
+
+/* Sidebar Kiri */
+.admin-sidebar {
+  background-color: var(--navy-deep);
+  color: var(--bg-white);
+  width: 100%;
+  flex-shrink: 0;
+}
+
+@media (min-width: 992px) {
+  .admin-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+  }
+}
+
+.admin-nav-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.admin-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--bg-white);
+}
+
+.admin-nav-btn.active {
+  background-color: var(--bright-yellow);
+  color: var(--navy-deep);
+  font-weight: 700;
+}
+
+/* Area Konten Utama */
+.admin-main {
+  flex-grow: 1;
+  background-color: var(--bg-surface);
+  min-width: 0;
+}
+
+/* Kartu KPI Statistik */
+.kpi-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.35rem;
+  height: 100%;
+}
+
+.kpi-card.highlight-yellow {
+  background-color: var(--bright-yellow);
+  border-color: var(--bright-yellow);
+  color: var(--navy-deep);
+}
+
+/* Tabel & Thumbnail */
+.admin-panel-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.admin-prod-thumb {
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #E2E8F0;
+}
+
+.status-select {
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  min-width: 175px;
+}

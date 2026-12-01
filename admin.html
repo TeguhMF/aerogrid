@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Kontrol — AEROGRID Admin</title>
+
+    <!-- Bootstrap 5.3.3 Lokal CSS -->
+  <link rel="stylesheet" href="bootstrap-5.3.3-dist/css/bootstrap.min.css">
+
+  <!-- Custom Theme & Admin CSS -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="admin-wrapper">
+    <!-- SIDEBAR PANEL KONTROL -->
+    <aside class="admin-sidebar p-4 d-flex flex-column justify-content-between">
+      <div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <a href="index.html" class="brand-logo">
+            <span class="brand-logo-icon">A</span>
+            AEROGRID
+          </a>
+          <span class="badge rounded-pill text-dark fw-bold" style="background-color: var(--bright-yellow); font-size: 0.68rem;">
+            ADMIN
+          </span>
+        </div>
+
+        <p class="text-uppercase text-white-50 fw-bold mb-2" style="font-size: 0.7rem; letter-spacing: 0.08em;">
+          Menu Manajemen
+        </p>
+        <nav class="d-grid gap-2 mb-4" id="admin-nav-menu">
+          <button type="button" class="admin-nav-btn active" data-tab="orders">
+            <span>Pesanan Masuk</span>
+            <span id="sidebar-order-badge" class="badge rounded-pill bg-light text-dark">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="products">
+            <span>Katalog &amp; Media</span>
+            <span id="sidebar-product-badge" class="badge rounded-pill bg-light text-dark">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="d-grid gap-2 pt-3 border-top border-light border-opacity-10">
+        <a href="index.html" class="btn-pill-yellow justify-content-center w-100">
+          &larr; LIHAT TOKO
+        </a>
+        <button type="button" id="btn-reset-demo" class="btn btn-outline-light btn-sm rounded-pill mt-1">
+          Reset Data Default
+        </button>
+      </div>
+    </aside>
+
+    <!-- AREA KERJA UTAMA -->
+    <main class="admin-main p-4 p-lg-5">
+      <!-- Header Atas -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+          <span class="text-uppercase fw-bold small" style="color: var(--court-blue-bright); letter-spacing: 0.06em;">
+            Dashboard Operasional
+          </span>
+          <h1 class="font-display fw-bold display-6 mb-0">PANEL KONTROL AEROGRID</h1>
+        </div>
+
+        <button type="button" id="btn-open-add-product" class="btn-pill-yellow">
+          + TAMBAH PRODUK BARU
+        </button>
+      </div>
+
+      <!-- 4 KARTU KPI STATISTIK -->
+      <div class="row g-3 mb-4" id="admin-kpi-row">
+        <div class="col-sm-6 col-xl-3">
+          <div class="kpi-card">
+            <span class="small text-muted d-block mb-1">Total Pendapatan</span>
+            <div id="kpi-revenue" class="price-tabular fs-4 fw-bold" style="color: var(--navy-deep);">Rp 0</div>
+            <small class="text-success fw-semibold">Dari transaksi checkout</small>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="kpi-card">
+            <span class="small text-muted d-block mb-1">Total Pesanan</span>
+            <div id="kpi-orders" class="font-display fw-bold fs-2" style="color: var(--court-blue-bright);">0</div>
+            <small class="text-muted">Order tercatat di sistem</small>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="kpi-card">
+            <span class="small text-muted d-block mb-1">Unit Katalog Aktif</span>
+            <div id="kpi-products" class="font-display fw-bold fs-2" style="color: var(--navy-deep);">0</div>
+            <small class="text-muted">Road Bike, Fixie &amp; Parts</small>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="kpi-card highlight-yellow">
+            <span class="small fw-semibold d-block mb-1">Peringatan Stok Menipis</span>
+            <div id="kpi-low-stock" class="font-display fw-bold fs-2">0</div>
+            <small class="fw-medium">Produk dengan stok &lt; 3 unit</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: TABEL PESANAN MASUK -->
+      <section id="tab-orders" class="admin-panel-card mb-4">
+        <div class="p-4 border-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+          <div>
+            <h2 class="font-display fw-bold h4 mb-0">DAFTAR PESANAN MASUK</h2>
+            <small class="text-muted">Otomatis terisi saat pembeli menyelesaikan Checkout Dummy di halaman depan.</small>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead class="table-light small text-uppercase">
+              <tr>
+                <th class="ps-4">No. Invoice</th>
+                <th>Pelanggan &amp; Alamat</th>
+                <th>Item &amp; Opsi Rakit</th>
+                <th>Total Bayar</th>
+                <th>Status Pengiriman</th>
+                <th class="text-end pe-4">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody" class="small"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: TABEL MANAJEMEN PRODUK (CRUD) -->
+      <section id="tab-products" class="admin-panel-card d-none">
+        <div class="p-4 border-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+          <div>
+            <h2 class="font-display fw-bold h4 mb-0">MANAJEMEN KATALOG &amp; ASET GAMBAR</h2>
+            <small class="text-muted">Tambah, ubah harga/stok, atau perbarui gambar produk yang tampil di toko.</small>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead class="table-light small text-uppercase">
+              <tr>
+                <th class="ps-4">Produk</th>
+                <th>Kategori</th>
+                <th>Spesifikasi</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th class="text-end pe-4">Kelola</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody" class="small"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL FORM TAMBAH / EDIT PRODUK -->
+  <div class="modal fade" id="productFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden">
+        <div class="modal-header bg-navy-deep text-white">
+          <h5 class="modal-title font-display fw-bold" id="productFormTitle">TAMBAH PRODUK BARU</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+
+        <form id="product-crud-form">
+          <div class="modal-body p-4">
+            <input type="hidden" id="prod-id">
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Nama Sepeda / Komponen</label>
+              <input type="text" id="prod-name" class="form-control" placeholder="Contoh: AEROGRID Sprint Pro 52T" required>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Kategori</label>
+                <select id="prod-category" class="form-select">
+                  <option value="Road Bike">Road Bike</option>
+                  <option value="Fixie">Fixie</option>
+                  <option value="Wheelset & Parts">Wheelset &amp; Parts</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Spesifikasi Singkat</label>
+                <input type="text" id="prod-spec" class="form-control" placeholder="Contoh: Alloy 6061 • 49T" required>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-7">
+                <label class="form-label small fw-semibold">Harga (Rp)</label>
+                <input type="number" id="prod-price" class="form-control" min="50000" step="10000" placeholder="7500000" required>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label small fw-semibold">Stok Unit</label>
+                <input type="number" id="prod-stock" class="form-control" min="0" value="5" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Path / URL Gambar Produk</label>
+              <input type="text" id="prod-image" class="form-control" value="assets/img/roadbike-1.jpg" required>
+              <div class="form-text">Gunakan path lokal (misal <code>assets/img/fixie-1.jpg</code>) atau URL gambar langsung.</div>
+            </div>
+
+            <div class="mb-0">
+              <label class="form-label small fw-semibold">Deskripsi Singkat</label>
+              <textarea id="prod-desc" class="form-control" rows="2" placeholder="Penjelasan singkat keunggulan produk..." required></textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-4 btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn-pill-yellow btn-pill-yellow-sm">SIMPAN PRODUK</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Lokal JS Bundle -->
+  <script src="bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app-admin.js"></script>
+</body>
+</html>
