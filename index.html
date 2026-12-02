@@ -32,17 +32,30 @@
         <nav class="d-flex align-items-center gap-3 gap-md-4">
           <a href="#katalog-section" class="hero-nav-link d-none d-lg-inline" data-quick-cat="Road Bike">Road Bike</a>
           <a href="#katalog-section" class="hero-nav-link d-none d-lg-inline" data-quick-cat="Fixie">Fixie</a>
-          <a href="#profil-section" class="hero-nav-link d-none d-md-inline">Profil</a>
           <a href="#ulasan-section" class="hero-nav-link d-none d-md-inline">Ulasan</a>
-          <a href="admin.html" class="hero-nav-link">Panel Admin</a>
 
           <button
             type="button"
             class="btn-pill-yellow btn-pill-yellow-sm"
-            data-bs-toggle="offcanvas"
-            data-bs-target="#cartOffcanvas"
+            data-bs-toggle="modal"
+            data-bs-target="#cartModal"
           >
             KERANJANG
+          </button>
+            <button
+            type="button"
+            id="btn-profile-nav"
+            class="btn btn-outline-light rounded-pill d-inline-flex align-items-center gap-2 px-3 py-1"
+            style="border-color: rgba(255,255,255,0.28); font-size: 0.85rem;"
+            data-bs-toggle="modal"
+            data-bs-target="#authModal"
+            aria-label="Profil & Login"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M20 21a8 8 0 0 0-16 0"></path>
+            </svg>
+            <span id="nav-profile-label" class="d-none d-md-inline fw-semibold">Masuk</span>
           </button>
         </nav>
       </div>
@@ -124,7 +137,7 @@
         <div class="col-lg-7">
           <div class="ratio ratio-16x9 rounded-4 overflow-hidden border border-light border-opacity-25 shadow-lg bg-dark">
             <video controls muted loop playsinline poster="assets/img/fixie-1.jpg">
-              <source src="assets/video/review-demo.mp4" type="video/mp4">
+              <source src="assets/video/video page.mp4" type="video/mp4">
             </video>
           </div>
         </div>

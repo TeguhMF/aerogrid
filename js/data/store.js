@@ -22,7 +22,7 @@ export const DEFAULT_PRODUCTS = [
     stock: 5,
     spec: 'Carbon T800 • 105 R7100',
     image: 'assets/img/katalog 1.png',
-    video: 'assets/video/review-demo.mp4',
+    video: '',
     description: 'Frameset aero full carbon dengan internal cable routing dan groupset 2x12 speed untuk sprint datar maupun tanjakan.'
   },
   {
@@ -33,7 +33,7 @@ export const DEFAULT_PRODUCTS = [
     stock: 8,
     spec: 'Alloy 6061 • 49T/17T',
     image: 'assets/img/katalog 2.png',
-    video: 'assets/video/review-demo.mp4',
+    video: '',
     description: 'Geometri agresif khas balap criterium dengan fork carbon ringan dan crankset CNC 49T untuk akselerasi instan.'
   },
   {
@@ -43,7 +43,7 @@ export const DEFAULT_PRODUCTS = [
     price: 14200000,
     stock: 4,
     spec: 'Hydro Disc • 700x28c',
-    image: 'assets/img/roadbike-3.jpg',
+    image: 'assets/img/katalog 3.png',
     video: '',
     description: 'Road bike endurance dengan pengereman hydraulic disc brake stabil untuk jarak jauh dan kondisi jalan bervariasi.'
   },
@@ -55,7 +55,7 @@ export const DEFAULT_PRODUCTS = [
     stock: 10,
     spec: 'Chromoly 4130 • Flip-Flop Hub',
     image: 'assets/img/katalog 4.png',
-    video: 'assets/video/review-demo.mp4',
+    video: '',
     description: 'Rangka chromoly klasik ramping dengan hub flip-flop (bisa mode fixed gear maupun single speed freewheel).'
   },
   {
@@ -66,7 +66,7 @@ export const DEFAULT_PRODUCTS = [
     stock: 2,
     spec: 'Clincher/Tubeless • Ratchet Hub',
     image: 'assets/img/katalog 5.png',
-    video: 'assets/video/review-demo.mp4',
+    video: '',
     description: 'Profil rim 50mm membelah angin dengan suara ratchet hub nyaring dan bearing keramik minim hambatan.'
   },
   {

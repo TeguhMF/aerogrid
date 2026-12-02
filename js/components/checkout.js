@@ -7,6 +7,7 @@ import {
   saveOrders,
   formatRupiah
 } from '../data/store.js';
+import { getVisitorProfile } from './auth.js';
 
 export function initCheckout(onOrderCompleted) {
   ensureCheckoutModal(onOrderCompleted);
@@ -18,12 +19,23 @@ export function openCheckoutModal() {
 
   resetCheckoutSteps();
   updateCheckoutSummary();
+
+  const visitor = getVisitorProfile();
+  if (visitor) {
+    const nameInput = document.getElementById('co-name');
+    const phoneInput = document.getElementById('co-phone');
+    const addrInput = document.getElementById('co-address');
+    if (nameInput && !nameInput.value) nameInput.value = visitor.name || '';
+    if (phoneInput && !phoneInput.value) phoneInput.value = visitor.phone || '';
+    if (addrInput && !addrInput.value && visitor.address) addrInput.value = visitor.address;
+  }
+
   bootstrap.Modal.getOrCreateInstance(modalEl).show();
 }
 
 function ensureCheckoutModal(onOrderCompleted) {
-  const container = document.getElementById('modal-container');
-  if (!container || document.getElementById('checkoutModal')) return;
+  const container = document.getElementById('modal-container') || document.body;
+  if (document.getElementById('checkoutModal')) return;
 
   const wrapper = document.createElement('div');
   wrapper.innerHTML = `

@@ -1,7 +1,7 @@
 import { getCart, saveCart, getProducts, formatRupiah } from '../data/store.js';
 
 export function initCart(onCheckoutClick, onCartUpdated) {
-  ensureCartOffcanvas(onCheckoutClick);
+  ensureCartModal(onCheckoutClick);
   renderCartItems(onCartUpdated);
 }
 
@@ -9,35 +9,46 @@ export function refreshCartUI(onCartUpdated) {
   renderCartItems(onCartUpdated);
 }
 
-function ensureCartOffcanvas(onCheckoutClick) {
+function ensureCartModal(onCheckoutClick) {
   const container = document.getElementById('cart-offcanvas-container');
-  if (!container || document.getElementById('cartOffcanvas')) return;
+  if (!container || document.getElementById('cartModal')) return;
 
   container.innerHTML = `
-    <div class="offcanvas offcanvas-end border-0 shadow-lg" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
-      <div class="offcanvas-header bg-navy-deep text-white py-3">
-        <div>
-          <h5 class="offcanvas-title font-display fw-bold mb-0" id="cartOffcanvasLabel">KERANJANG BELANJA</h5>
-          <small class="text-white-50">Periksa unit sepeda &amp; komponen pilihanmu</small>
-        </div>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
-      </div>
-
-      <div class="offcanvas-body d-flex flex-column">
-        <div id="cart-items-list" class="d-grid gap-3 flex-grow-1 overflow-auto pe-1"></div>
-
-        <div class="border-top pt-3 mt-3">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="text-muted small">Total Item</span>
-            <span id="cart-total-qty" class="fw-semibold small">0 unit</span>
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+          <div class="modal-header bg-navy-deep text-white py-3">
+            <div>
+              <h5 class="modal-title font-display fw-bold mb-0" id="cartModalLabel">KERANJANG BELANJA</h5>
+              <small class="text-white-50">Periksa unit sepeda &amp; komponen pilihanmu sebelum checkout</small>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="fw-bold">Subtotal</span>
-            <span id="cart-subtotal" class="price-tabular fs-5" style="color: var(--navy-deep);">Rp 0</span>
+
+          <div class="modal-body p-4">
+            <div id="cart-items-list" class="d-grid gap-3"></div>
           </div>
-          <button type="button" id="btn-proceed-checkout" class="btn-pill-yellow w-100 justify-content-center" disabled>
-            LANJUT CHECKOUT <span>&rarr;</span>
-          </button>
+
+          <div class="modal-footer bg-light border-top d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 px-4 py-3">
+            <div>
+              <div class="text-muted small">
+                Total Item: <span id="cart-total-qty" class="fw-semibold text-dark">0 unit</span>
+              </div>
+              <div class="d-flex align-items-baseline gap-2">
+                <span class="fw-bold small">Subtotal:</span>
+                <span id="cart-subtotal" class="price-tabular fs-4 fw-bold" style="color: var(--navy-deep);">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 w-100 w-sm-auto justify-content-end">
+              <button type="button" class="btn btn-outline-secondary rounded-pill px-4 btn-sm fw-semibold" data-bs-dismiss="modal">
+                Lanjut Belanja
+              </button>
+              <button type="button" id="btn-proceed-checkout" class="btn-pill-yellow" disabled>
+                LANJUT CHECKOUT <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -45,8 +56,8 @@ function ensureCartOffcanvas(onCheckoutClick) {
 
   const checkoutBtn = document.getElementById('btn-proceed-checkout');
   checkoutBtn.addEventListener('click', () => {
-    const offcanvasEl = document.getElementById('cartOffcanvas');
-    const instance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+    const modalEl = document.getElementById('cartModal');
+    const instance = bootstrap.Modal.getInstance(modalEl);
     if (instance) instance.hide();
 
     if (typeof onCheckoutClick === 'function') {
@@ -67,8 +78,8 @@ function renderCartItems(onCartUpdated) {
 
   if (cart.length === 0) {
     listEl.innerHTML = `
-      <div class="text-center my-auto py-5">
-        <p class="fw-semibold mb-1" style="color: var(--navy-deep);">Keranjang masih kosong</p>
+      <div class="text-center py-5">
+        <p class="fw-bold mb-1 fs-5" style="color: var(--navy-deep);">Keranjang masih kosong</p>
         <p class="small text-muted mb-0">Pilih Road Bike, Fixie, atau Wheelset di katalog untuk mulai merakit pesanan.</p>
       </div>
     `;
@@ -89,24 +100,33 @@ function renderCartItems(onCartUpdated) {
       subtotal += item.price * item.qty;
 
       return `
-        <div class="cart-item-row d-flex align-items-center gap-3">
-          <img
-            src="${item.image}"
-            alt="${item.name}"
-            class="cart-thumb"
-            onerror="this.onerror=null; this.src='${fallbackImg}';"
-          >
-          <div class="flex-grow-1 min-w-0">
-            <h6 class="fw-bold text-truncate mb-0" style="font-size: 0.9rem;">${item.name}</h6>
-            <span class="price-tabular small d-block mb-2" style="color: var(--court-blue-bright);">
-              ${formatRupiah(item.price)}
-            </span>
+        <div class="cart-item-row d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3 min-w-0">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              class="cart-thumb"
+              onerror="this.onerror=null; this.src='${fallbackImg}';"
+            >
+            <div class="min-w-0">
+              <span class="badge bg-light text-dark border mb-1" style="font-size: 0.68rem;">${item.category}</span>
+              <h6 class="fw-bold text-truncate mb-0" style="font-size: 0.95rem;">${item.name}</h6>
+              <span class="price-tabular small" style="color: var(--court-blue-bright);">
+                ${formatRupiah(item.price)} / unit
+              </span>
+            </div>
+          </div>
 
-            <div class="d-flex align-items-center justify-content-between">
-              <div class="d-inline-flex align-items-center gap-2">
-                <button type="button" class="btn btn-outline-secondary qty-control-btn" data-qty-minus="${item.id}">-</button>
-                <span class="fw-bold small px-1">${item.qty}</span>
-                <button type="button" class="btn btn-outline-secondary qty-control-btn" data-qty-plus="${item.id}">+</button>
+          <div class="d-flex align-items-center justify-content-between justify-content-sm-end gap-4 border-top border-sm-0 pt-2 pt-sm-0">
+            <div class="d-inline-flex align-items-center gap-2">
+              <button type="button" class="btn btn-outline-secondary qty-control-btn" data-qty-minus="${item.id}">-</button>
+              <span class="fw-bold small px-2">${item.qty}</span>
+              <button type="button" class="btn btn-outline-secondary qty-control-btn" data-qty-plus="${item.id}">+</button>
+            </div>
+
+            <div class="text-end" style="min-width: 110px;">
+              <div class="price-tabular fw-bold small" style="color: var(--navy-deep);">
+                ${formatRupiah(item.price * item.qty)}
               </div>
               <button type="button" class="btn btn-link text-danger p-0 small text-decoration-none" data-remove-id="${item.id}">
                 Hapus

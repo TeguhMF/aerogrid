@@ -2,9 +2,11 @@ import { initStore, getProducts, getCart, saveCart } from './data/store.js';
 import { initCatalog, refreshCatalog } from './components/catalog.js';
 import { initCart, refreshCartUI } from './components/cart.js';
 import { initCheckout, openCheckoutModal } from './components/checkout.js';
+import { initAuth } from './components/auth.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initStore();
+  initAuth();
   updateHeroStockPill();
   updateCartBadge();
 
@@ -77,8 +79,8 @@ function handleAddToCart(productId) {
   updateCartBadge();
   refreshCartUI(updateCartBadge);
 
-  const offcanvasEl = document.getElementById('cartOffcanvas');
-  if (offcanvasEl) {
-    bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl).show();
+  const modalEl = document.getElementById('cartModal');
+  if (modalEl) {
+    bootstrap.Modal.getOrCreateInstance(modalEl).show();
   }
 }
