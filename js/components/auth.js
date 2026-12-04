@@ -1,11 +1,6 @@
 const USER_KEY = 'aerogrid_visitor_v1';
 const ADMIN_SESSION_KEY = 'aerogrid_admin_auth_v1';
 
-const ADMIN_CREDENTIALS = {
-  username: 'admin',
-  password: 'aerogrid123'
-};
-
 export function getVisitorProfile() {
   try {
     return JSON.parse(localStorage.getItem(USER_KEY)) || null;
@@ -108,19 +103,16 @@ function ensureAuthModal() {
                 </form>
               </div>
 
-              <!-- TAB 2: ADMIN -->
+              <!-- TAB 2: ADMIN (BEBAS INPUT) -->
               <div class="tab-pane fade" id="admin-pane" role="tabpanel">
                 <form id="admin-login-form">
-                  <div id="admin-login-error" class="alert alert-danger py-2 small d-none" role="alert">
-                    Username atau password admin salah.
-                  </div>
                   <div class="mb-3">
                     <label class="form-label small fw-semibold">Username Admin</label>
-                    <input type="text" id="adm-username" class="form-control" placeholder="Masukkan username" autocomplete="off" required>
+                    <input type="text" id="adm-username" class="form-control" placeholder="Masukkan username bebas" autocomplete="off" required>
                   </div>
                   <div class="mb-3">
                     <label class="form-label small fw-semibold">Password</label>
-                    <input type="password" id="adm-password" class="form-control" placeholder="Masukkan password" required>
+                    <input type="password" id="adm-password" class="form-control" placeholder="Masukkan password bebas" required>
                   </div>
                   <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 fw-bold" style="background-color: var(--navy-deep);">
                     MASUK KE DASHBOARD ADMIN &rarr;
@@ -144,7 +136,6 @@ function bindAuthEvents() {
   const loggedInBox = document.getElementById('visitor-logged-in-box');
   const logoutBtn = document.getElementById('btn-visitor-logout');
   const adminForm = document.getElementById('admin-login-form');
-  const adminError = document.getElementById('admin-login-error');
 
   const syncVisitorPane = () => {
     const visitor = getVisitorProfile();
@@ -160,7 +151,6 @@ function bindAuthEvents() {
   };
 
   modalEl.addEventListener('show.bs.modal', () => {
-    adminError.classList.add('d-none');
     syncVisitorPane();
   });
 
@@ -188,14 +178,8 @@ function bindAuthEvents() {
 
   adminForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const user = document.getElementById('adm-username').value.trim();
-    const pass = document.getElementById('adm-password').value;
-
-    if (user === ADMIN_CREDENTIALS.username && pass === ADMIN_CREDENTIALS.password) {
-      sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-      window.location.href = 'admin.html';
-    } else {
-      adminError.classList.remove('d-none');
-    }
+    const user = document.getElementById('adm-username').value.trim() || 'Admin';
+    sessionStorage.setItem(ADMIN_SESSION_KEY, user);
+    window.location.href = 'admin.html';
   });
 }
